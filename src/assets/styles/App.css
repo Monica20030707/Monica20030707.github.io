@@ -988,6 +988,23 @@
   }
 
   /*
+   * Clips only the bay grey to Shape.png so it can't spill past the right
+   * ridge. Steel stays unmasked so its hinge/ridge edges still show.
+   */
+  .floppy-bay-mask {
+    @apply pointer-events-none absolute inset-0;
+    z-index: 1;
+    -webkit-mask-image: var(--floppy-shape);
+    mask-image: var(--floppy-shape);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  /*
    * Shutter bay (Dark-Inside.png): a faint sunken tint plus the dark magnetic
    * window. The steel sits on top and slides left to reveal the window.
    * 269x123 @ (37, 1) on the 380x400 board.
@@ -998,8 +1015,22 @@
     top: 0.25%;
     width: 70.789%;
     height: auto;
+    filter: brightness(0.75);
+  }
+
+  /* Molded top-left cut — same grey as the arrow, 20x5 @ (36, 0). */
+  .floppy-left-cut {
+    @apply pointer-events-none absolute;
+    left: 9.474%;
+    top: 0;
+    width: 5.263%;
+    height: 1.25%;
     z-index: 1;
-    filter: brightness(2.4);
+    fill: rgba(0, 0, 0, 0.04);
+    stroke: rgba(0, 0, 0, 0.22);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    overflow: visible;
   }
 
   /* 205x126 @ (88, -2) closed → (37, -2) open: slides 51px = 24.878% of itself. */

@@ -15,7 +15,6 @@ import shapeSrc from "../assets/floppy-disk/Shape.png";
 import steelSrc from "../assets/floppy-disk/Steel.png";
 import darkInsideSrc from "../assets/floppy-disk/Dark-Inside.png";
 import noiseSrc from "../assets/floppy-disk/noise.png";
-
 type Props = {
   project: FloppyProject;
   index: number;
@@ -55,13 +54,15 @@ function FloppyShell({
       <span className="floppy-shade" aria-hidden="true" />
       {showMetal && (
         <>
-          <img
-            src={darkInsideSrc}
-            alt=""
-            draggable={false}
-            className="floppy-bay"
-            aria-hidden="true"
-          />
+          {/* Only the bay grey is clipped to Shape — steel keeps its ridges. */}
+          <span className="floppy-bay-mask" aria-hidden="true">
+            <img
+              src={darkInsideSrc}
+              alt=""
+              draggable={false}
+              className="floppy-bay"
+            />
+          </span>
           <span className="floppy-index-hole" aria-hidden="true" />
           <img
             src={steelSrc}
@@ -70,6 +71,14 @@ function FloppyShell({
             className="floppy-steel"
             aria-hidden="true"
           />
+          <svg
+            className="floppy-left-cut"
+            viewBox="0 0 20 5"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M0 2 L18.5 2 L16.5 5 L0 5 Z" />
+          </svg>
           <svg
             className="floppy-arrow"
             viewBox="0 0 16 27"
