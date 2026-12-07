@@ -56,21 +56,16 @@ function FloppyShell({
         <>
           {/* Only the bay grey is clipped to Shape — steel keeps its ridges. */}
           <span className="floppy-bay-mask" aria-hidden="true">
-            <img
-              src={darkInsideSrc}
-              alt=""
-              draggable={false}
-              className="floppy-bay"
-            />
+            <span className="floppy-bay-well">
+              <img
+                src={darkInsideSrc}
+                alt=""
+                draggable={false}
+                className="floppy-bay"
+              />
+              <span className="floppy-bay-dip" />
+            </span>
           </span>
-          <span className="floppy-index-hole" aria-hidden="true" />
-          <img
-            src={steelSrc}
-            alt=""
-            draggable={false}
-            className="floppy-steel"
-            aria-hidden="true"
-          />
           <svg
             className="floppy-left-cut"
             viewBox="0 0 20 5"
@@ -79,6 +74,22 @@ function FloppyShell({
           >
             <path d="M0 2 L18.5 2 L16.5 5 L0 5 Z" />
           </svg>
+          <svg
+            className="floppy-right-cut"
+            viewBox="0 0 46 3"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M0 0 L46 0 L43 3 L1.5 3 Z" />
+          </svg>
+          <span className="floppy-index-hole" aria-hidden="true" />
+          <img
+            src={steelSrc}
+            alt=""
+            draggable={false}
+            className="floppy-steel"
+            aria-hidden="true"
+          />
           <svg
             className="floppy-arrow"
             viewBox="0 0 16 27"

@@ -1009,28 +1009,88 @@
    * window. The steel sits on top and slides left to reveal the window.
    * 269x123 @ (37, 1) on the 380x400 board.
    */
-  .floppy-bay {
-    @apply pointer-events-none absolute select-none;
-    left: 9.737%;
+  /*
+   * Bay well: Dark-Inside footprint with rounded bottom corners.
+   * overflow clips the filtered img — filter on the img itself would
+   * otherwise ignore border-radius and flash square again.
+   */
+  .floppy-bay-well {
+    @apply pointer-events-none absolute;
+    left: 9.474%;
     top: 0.25%;
-    width: 70.789%;
-    height: auto;
-    filter: brightness(0.75);
+    width: 72.895%;
+    aspect-ratio: 277 / 123;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+    /*
+     * Right edge sits at the top of the dip's slanted side (board x 313).
+     * Leaves out both cut trapezoids (left: board 36–54.5, y 1–5.5; right: 263–309, y 8–11.5)
+     * so neither grey nor rim lands on them; the gap above the right cut is already the dip.
+     */
+    clip-path: polygon(
+      6.679% 0,
+      81.95% 0,
+      81.95% 5.691%,
+      82.49% 8.537%,
+      97.473% 8.537%,
+      98.556% 5.691%,
+      98.556% 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 3.659%,
+      5.957% 3.659%
+    );
+    /* Same tint as Dark-Inside (after brightness 0.25) for the strips the image doesn't reach. */
+    background: linear-gradient(
+      90deg,
+      rgba(7, 7, 7, 0.04) 0 0.361%,
+      transparent 0.361% 97.473%,
+      rgba(7, 7, 7, 0.04) 97.473%
+    );
   }
 
-  /* Molded top-left cut — same grey as the arrow, 20x5 @ (36, 0). */
-  .floppy-left-cut {
+  /* Natural 269px footprint at board x 37, so the dark window stays centered under the steel. */
+  .floppy-bay {
+    @apply pointer-events-none absolute top-0 h-full max-w-none select-none;
+    left: 0.361%;
+    width: 97.112%;
+    filter: brightness(0.25);
+  }
+
+  /* Soft dipped rim inside the bay well. */
+  .floppy-bay-dip {
+    @apply pointer-events-none absolute inset-0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 10px 2px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Molded cuts under the top notches — same grey as the arrow. */
+  .floppy-left-cut,
+  .floppy-right-cut {
     @apply pointer-events-none absolute;
+    z-index: 2;
+    fill: rgba(0, 0, 0, 0.04);
+    stroke: rgba(0, 0, 0, 0.14);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+
+  /* 20x5 @ (36, 0). */
+  .floppy-left-cut {
     left: 9.474%;
     top: 0;
     width: 5.263%;
     height: 1.25%;
-    z-index: 1;
-    fill: rgba(0, 0, 0, 0.04);
-    stroke: rgba(0, 0, 0, 0.22);
-    stroke-width: 0.6;
-    stroke-linejoin: round;
-    overflow: visible;
+  }
+
+  /* 46x3 @ (263, 8), under the deepest part of the right dip. */
+  .floppy-right-cut {
+    left: 69.211%;
+    top: 2%;
+    width: 12.105%;
+    height: 0.75%;
   }
 
   /* 205x126 @ (88, -2) closed → (37, -2) open: slides 51px = 24.878% of itself. */
@@ -1040,7 +1100,7 @@
     top: -0.5%;
     width: 53.947%;
     height: auto;
-    z-index: 2;
+    z-index: 3;
     transition: transform 320ms cubic-bezier(0.22, 0.8, 0.28, 1);
     will-change: transform;
   }
